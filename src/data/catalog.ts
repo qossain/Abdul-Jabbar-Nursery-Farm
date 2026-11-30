@@ -18,6 +18,7 @@ export type Plant = {
   estimatedPrice?: boolean;
   originalImage?: string;
   additionalImages?: string[];
+  matureReference?: { image: string; credit: string; sourceUrl: string; licenseUrl: string; licenseLabel: string };
   photoVariants?: { image: string; detail: string; price?: number }[];
   detail?: string;
   example?: boolean;
@@ -254,8 +255,33 @@ const nurseryIndoor: Plant[] = ([
   detail: 'Thai imported', hideExampleActivity: true,
 }));
 
+// Grown plant photographs are species references, not images of nursery stock.
+const matureReferences = {
+  dracaena: { image: '/plant-images/indoor-grown-dracaena.webp', credit: 'Aldrina A Manashe', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dracaena_Marginata.jpg', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', licenseLabel: 'CC0' },
+  cordyline: { image: '/plant-images/indoor-grown-cordyline.webp', credit: 'Afimaame', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Cordyline_fruticosa.jpg', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', licenseLabel: 'CC BY SA 4.0' },
+  syngonium: { image: '/plant-images/indoor-grown-syngonium.webp', credit: 'Digigalos', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Syngonium_podophyllum_01.jpg', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', licenseLabel: 'CC BY SA 3.0' },
+};
+const newlySuppliedIndoor: Plant[] = ([
+  ['Chocolate Queen', 'chocolate-queen', 1000, 'cordyline'],
+  ['Syngonium', 'syngonium', 700, 'syngonium'],
+  ['Dracaena Marginata', 'dracaena-marginata', 850, 'dracaena'],
+  ['Dracaena Marginata Colorama', 'dracaena-colorama', 850, 'dracaena'],
+  ['Dracaena Marginata Ray of Sunshine', 'dracaena-ray-of-sunshine', 950, 'dracaena'],
+  ['Hawaiian Ti Leaf Plant', 'hawaiian-ti', 850, 'cordyline'],
+] as [string, string, number, keyof typeof matureReferences][]).map(([name, photo, price, reference]) => ({
+  name, slug: `indoor-nursery-${photo}`, category: 'indoor', price,
+  image: `/plant-images/indoor-white-${photo}.webp`, originalImage: `/plant-images/indoor-original-${photo}.webp`,
+  matureReference: matureReferences[reference], hideExampleActivity: true,
+}));
+
+const additionalIndoor: Plant[] = [
+  { name: 'Dwarf Snake Plant', slug: 'indoor-nursery-snake-dwarf', category: 'indoor', price: 1050, estimatedPrice: true, image: '/plant-images/indoor-white-snake-dwarf.webp', originalImage: '/plant-images/indoor-original-snake-dwarf.webp', matureReference: { image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Snake_plant_-Dracaena_trifasciata.jpg/960px-Snake_plant_-Dracaena_trifasciata.jpg', credit: 'Santhosh Notagar99', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Snake_plant_-Dracaena_trifasciata.jpg', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', licenseLabel: 'CC0' }, hideExampleActivity: true },
+  { name: 'Araucaria Plant', slug: 'indoor-nursery-araucaria', category: 'indoor', price: 1200, image: '/plant-images/indoor-white-araucaria.webp', originalImage: '/plant-images/indoor-original-araucaria.webp', matureReference: { image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Araucaria_heterophylla_in_Villa_Carrara.jpg/960px-Araucaria_heterophylla_in_Villa_Carrara.jpg', credit: 'Piffe63', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Araucaria_heterophylla_in_Villa_Carrara.jpg', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', licenseLabel: 'CC BY SA 3.0' }, hideExampleActivity: true },
+  { name: 'Dracaena Massangeana', slug: 'indoor-nursery-corn-plant', category: 'indoor', price: 1000, image: '/plant-images/indoor-white-corn-plant.webp', originalImage: '/plant-images/indoor-original-corn-plant.webp', matureReference: { image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Dracaena_fragrans_massangeana.jpg/960px-Dracaena_fragrans_massangeana.jpg', credit: 'Jkrup4', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dracaena_fragrans_massangeana.jpg', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', licenseLabel: 'Public domain' }, hideExampleActivity: true },
+];
+
 export const plants: Plant[] = categories.flatMap((category) => {
-  if (category.slug === 'indoor') return nurseryIndoor;
+  if (category.slug === 'indoor') return [...nurseryIndoor, ...newlySuppliedIndoor, ...additionalIndoor];
   if (category.slug === 'shrubs') return [];
   if (category.slug === 'topiary') return topiaryPlants;
   if (category.slug === 'trees') return [...clientPlants.filter((plant) => plant.category === 'trees'), ...nurseryTrees];

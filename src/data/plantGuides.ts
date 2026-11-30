@@ -1,6 +1,12 @@
 export interface PlantGuide { description: string; light: string; water: string; source: string; botanical?: string; }
 // General growing guidance, not measurements or identification of the individual nursery plant.
 const guides: Record<string, PlantGuide> = {
+  snake: {description: 'Snake plants have upright, patterned leaves and are grown indoors for their striking foliage.', light: 'Bright, indirect light; tolerates lower light', water: 'Allow the soil to dry between waterings and use a well drained potting mix.', source: 'https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/', botanical: 'Dracaena trifasciata'},
+  araucaria: {description: 'Araucaria is an evergreen plant with a slender trunk and tiered branches. It can be grown in a bright indoor space.', light: 'Bright light', water: 'Water regularly in a well drained mix, avoiding waterlogged soil.', source: 'https://plants.ces.ncsu.edu/plants/araucaria-heterophylla/', botanical: 'Araucaria, species to confirm'},
+  corn: {description: 'The corn plant is a tropical evergreen with long, striped leaves, often grown indoors for its foliage.', light: 'Bright to moderate filtered light', water: 'Keep the mix lightly moist during growth, reducing water in winter. Use a pot with drainage.', source: 'https://plants.ces.ncsu.edu/plants/dracaena-fragrans/', botanical: 'Dracaena fragrans'},
+  cordyline: {description: 'Cordyline is a tropical foliage plant with colourful upright leaves, grown in pots for sheltered spaces.', light: 'Bright, indirect light', water: 'Water regularly in a well drained mix, allowing the surface to dry slightly between waterings.', source: 'https://plants.ces.ncsu.edu/plants/cordyline-fruticosa/', botanical: 'Cordyline fruticosa'},
+  syngonium: {description: 'Syngonium is a tropical foliage plant with arrow shaped leaves. As it grows, its stems can trail or climb with support.', light: 'Bright, indirect light', water: 'Keep the mix lightly moist with good drainage. Avoid soggy soil.', source: 'https://plants.ces.ncsu.edu/plants/syngonium-podophyllum/', botanical: 'Syngonium podophyllum'},
+  marginata: {description: 'Dracaena marginata is a slow growing foliage plant with slender stems and long, narrow leaves. Leaf colours vary by variety.', light: 'Bright, indirect light', water: 'Use a well drained mix and let it dry between waterings without letting it dry severely.', source: 'https://plants.ces.ncsu.edu/plants/dracaena-reflexa-var-angustifolia/', botanical: 'Dracaena marginata'},
   bamboo: {description: 'Lucky bamboo is a tropical foliage plant often trained into decorative shapes. Its upright stems make it a distinctive choice for an indoor space.', light: 'Bright, indirect light', water: 'Keep the growing medium lightly moist and avoid waterlogged roots.', source: 'https://plants.ces.ncsu.edu/plants/dracaena-sanderiana/', botanical: 'Dracaena, species to confirm'},
   anthurium: {description: 'Anthuriums are tropical foliage plants valued for their glossy leaves and colourful, long lasting spathes.', light: 'Bright, indirect light', water: 'Water when the top layer of potting mix feels dry. Allow excess water to drain.', source: 'https://plants.ces.ncsu.edu/plants/anthurium-andraeanum/', botanical: 'Anthurium'},
   peace: {description: 'Peace lilies are tropical foliage plants recognised for their deep green leaves and white, sail like spathes.', light: 'Indirect light or partial shade', water: 'Keep the mix lightly moist, allowing it to dry between waterings. Avoid soggy soil.', source: 'https://plants.ces.ncsu.edu/plants/spathiphyllum/', botanical: 'Spathiphyllum'},
@@ -33,6 +39,12 @@ export function guideFor(slug: string): PlantGuide | undefined {
   if (slug === 'fruit-persimmon') return extraGuides.persimmon;
   if (!slug.startsWith('indoor-nursery-')) return undefined;
   const key = slug.slice('indoor-nursery-'.length);
+  if (key === 'snake-dwarf') return guides.snake;
+  if (key === 'araucaria') return guides.araucaria;
+  if (key === 'corn-plant') return guides.corn;
+  if (['chocolate-queen', 'hawaiian-ti'].includes(key)) return guides.cordyline;
+  if (key === 'syngonium') return guides.syngonium;
+  if (key.startsWith('dracaena-')) return guides.marginata;
   if (['tower', 'variegated', 'cage', 'surahi'].includes(key)) return guides.bamboo;
   if (key.includes('anthurium')) return guides.anthurium;
   if (key === 'peace-lily') return guides.peace;

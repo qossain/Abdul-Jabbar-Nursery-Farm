@@ -1,0 +1,9 @@
+# Indoor plants supplied 30 November 2026
+
+The nursery screenshots show Araucaria at Rs 1,200 and Dracaena Massangeana at Rs 1,000. No price was visible for the dwarf snake plant. At the user's request, the site uses an estimated Rs 1,050 based on a [Pakistani dwarf snake plant listing](https://www.bhattiplantstraders.com/plants/dwarf-sansevieria); the variety, pot and size may differ and the nursery's own price is unconfirmed.
+
+Names follow the supplied labels. The Araucaria species and the precise snake plant cultivar are not verified. General care sources: [snake plant](https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/), [Araucaria](https://plants.ces.ncsu.edu/plants/araucaria-heterophylla/), and [corn plant](https://plants.ces.ncsu.edu/plants/dracaena-fragrans/).
+
+Original screenshots are kept under ignored `assets/source-images/plant-images/indoor-client-screenshots/`. Cropped originals and AI generated product photographs are in `public/plant-images/` and `public/plant-images/optimized/`. The AI images are illustrations based on the supplied photos and do not establish exact stock appearance.
+
+The galleries also link directly to resized Wikimedia species references: [snake plant by Santhosh Notagar99, CC0](https://commons.wikimedia.org/wiki/File:Snake_plant_-Dracaena_trifasciata.jpg), [Araucaria by Piffe63, CC BY SA 3.0](https://commons.wikimedia.org/wiki/File:Araucaria_heterophylla_in_Villa_Carrara.jpg), and [corn plant by Jkrup4, public domain](https://commons.wikimedia.org/wiki/File:Dracaena_fragrans_massangeana.jpg). They are reference photographs, not nursery stock; species or cultivar may differ. The local environment could not resolve Wikimedia, so image loading and appearance remain unverified. They are externally hosted and should be checked in the user's browser.

@@ -2,9 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { plantsFor } from '../data/catalog';
 const validIndoorSlugs = plantsFor('indoor').map((plant) => plant.slug);
+const confirmedNewIndoorSlugs = new Set(['chocolate-queen', 'syngonium', 'dracaena-marginata', 'dracaena-colorama', 'dracaena-ray-of-sunshine', 'hawaiian-ti'].map((name) => `indoor-nursery-${name}`));
+const confirmedIndoorPrices = Object.fromEntries(plantsFor('indoor').filter((plant) => confirmedNewIndoorSlugs.has(plant.slug)).map((plant) => [plant.slug, plant.price]));
 ---
 <BaseLayout title="Cart | Abdul Jabbar Nursery Farm" description="Review your selected plants and enquire with the nursery on WhatsApp." noindex={true}>
-  <main id="main" class="cart-page cart-reference" data-valid-indoor-slugs={JSON.stringify(validIndoorSlugs)}>
+  <main id="main" class="cart-page cart-reference" data-valid-indoor-slugs={JSON.stringify(validIndoorSlugs)} data-confirmed-indoor-prices={JSON.stringify(confirmedIndoorPrices)}>
     <div class="cart-sheet">
       <header class="cart-sheet-header"><h1>Cart</h1></header>
       <div class="cart-sheet-content">
@@ -35,9 +37,11 @@ const validIndoorSlugs = plantsFor('indoor').map((plant) => plant.slug);
   const singlePrompt = document.querySelector<HTMLElement>('[data-cart-single-prompt]')!;
   const whatsapp = document.querySelector<HTMLAnchorElement>('[data-cart-whatsapp]')!;
   const validIndoor = new Set<string>(JSON.parse(document.querySelector<HTMLElement>('[data-valid-indoor-slugs]')?.dataset.validIndoorSlugs || '[]'));
+  const confirmedIndoorPrices: Record<string, number> = JSON.parse(document.querySelector<HTMLElement>('[data-confirmed-indoor-prices]')?.dataset.confirmedIndoorPrices || '{}');
   let cart: Item[] = [];
   let loadFailed = false;
   try { const saved = JSON.parse(localStorage.getItem(key) || '[]'); if (Array.isArray(saved)) cart = saved.filter((x): x is Item => x && typeof x.name === 'string' && typeof x.slug === 'string' && Number.isInteger(x.quantity) && x.quantity > 0 && x.quantity <= 99 && (!x.slug.startsWith('indoor-') || validIndoor.has(x.slug))); } catch { loadFailed = true; }
+  cart = cart.map((item) => item.estimated && confirmedIndoorPrices[item.slug] === item.price ? { ...item, estimated: false } : item);
   const money = (n:number) => `Rs ${new Intl.NumberFormat('en-PK').format(n)}`;
   function save() { try { localStorage.setItem(key, JSON.stringify(cart)); } catch { list.textContent = 'Your cart could not be saved.'; return; } render(); }
   function render() {
