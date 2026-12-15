@@ -1,6 +1,11 @@
 export interface PlantGuide { description: string; light: string; water: string; source: string; botanical?: string; }
 // General growing guidance, not measurements or identification of the individual nursery plant.
 const guides: Record<string, PlantGuide> = {
+  bird: {description: 'Bird of paradise is a tropical foliage plant with large, upright leaves.', light: 'Bright light', water: 'Water when the upper layer of soil dries, using a well drained pot.', source: 'https://plants.ces.ncsu.edu/plants/strelitzia/' , botanical: 'Strelitzia, species to confirm'},
+  ginger: {description: 'This variegated foliage resembles shell ginger, with green and yellow striped leaves. Its identification should be confirmed.', light: 'Bright light or partial shade', water: 'Keep the soil evenly moist and well drained.', source: 'https://hort.extension.wisc.edu/articles/variegated-shell-ginger-alpinia-zerumbet-variegata/', botanical: 'Alpinia, identification to confirm'},
+  figleaf: {description: 'Fiddle leaf fig is a tropical foliage plant known for its large, prominently veined leaves.', light: 'Bright, indirect light', water: 'Water when the top layer of soil feels dry; avoid standing water.', source: 'https://plants.ces.ncsu.edu/plants/ficus-lyrata/', botanical: 'Ficus lyrata'},
+  palm: {description: 'This palm has fan shaped foliage and can be grown in a suitable sheltered position.', light: 'Bright, indirect light', water: 'Water when the surface of the mix starts to dry; ensure good drainage.', source: 'https://plants.ces.ncsu.edu/plants/rhapis-excelsa/', botanical: 'Palm, species to confirm'},
+  pothos: {description: 'Money plant is a climbing foliage plant often grown on a support. The exact variety should be confirmed.', light: 'Bright, indirect light', water: 'Allow the upper layer of potting mix to dry before watering.', source: 'https://plants.ces.ncsu.edu/plants/epipremnum-aureum/', botanical: 'Species to confirm'},
   snake: {description: 'Snake plants have upright, patterned leaves and are grown indoors for their striking foliage.', light: 'Bright, indirect light; tolerates lower light', water: 'Allow the soil to dry between waterings and use a well drained potting mix.', source: 'https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/', botanical: 'Dracaena trifasciata'},
   araucaria: {description: 'Araucaria is an evergreen plant with a slender trunk and tiered branches. It can be grown in a bright indoor space.', light: 'Bright light', water: 'Water regularly in a well drained mix, avoiding waterlogged soil.', source: 'https://plants.ces.ncsu.edu/plants/araucaria-heterophylla/', botanical: 'Araucaria, species to confirm'},
   corn: {description: 'The corn plant is a tropical evergreen with long, striped leaves, often grown indoors for its foliage.', light: 'Bright to moderate filtered light', water: 'Keep the mix lightly moist during growth, reducing water in winter. Use a pot with drainage.', source: 'https://plants.ces.ncsu.edu/plants/dracaena-fragrans/', botanical: 'Dracaena fragrans'},
@@ -39,6 +44,14 @@ export function guideFor(slug: string): PlantGuide | undefined {
   if (slug === 'fruit-persimmon') return extraGuides.persimmon;
   if (!slug.startsWith('indoor-nursery-')) return undefined;
   const key = slug.slice('indoor-nursery-'.length);
+  if (key === 'bird-of-paradise') return guides.bird;
+  if (key === 'variegated-foliage') return guides.ginger;
+  if (key === 'fiddle-2') return guides.figleaf;
+  if (key === 'lady-palm' || key === 'china-palm') return guides.palm;
+  if (key === 'money-plant') return guides.pothos;
+  if (key === 'snake-tall') return guides.snake;
+  if (key === 'dragon-dracaena') return {...guides.marginata, description: 'This nursery plant is labelled Dragon Dracaena and has long, narrow foliage. Its exact species should be confirmed.', botanical: 'Dracaena, species to confirm'};
+  if (key.startsWith('aglaonema-')) return guides.aglaonema;
   if (key === 'snake-dwarf') return guides.snake;
   if (key === 'araucaria') return guides.araucaria;
   if (key === 'corn-plant') return guides.corn;

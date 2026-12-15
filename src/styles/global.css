@@ -558,6 +558,8 @@ button { color: inherit; }
 .product-heading .product-price { margin: 0; flex: 0 0 auto; font-size: clamp(17px, 1.8vw, 22px); color: #132e20; }
 .import-badge { display: inline-flex; align-items: center; gap: 7px; margin: 16px 0 0; padding: 8px 12px; border-radius: 8px; color: #155135; background: #eaf3e9; font-size: 12px; font-weight: 700; }
 .product-detail, .price-note { font-size: 13px; color: #68746a; }
+.product-size { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; font-size: 13px; font-weight: 600; }
+.product-size select { max-width: 70%; border: 1px solid #cbd8cf; border-radius: 12px; background: #fff; padding: 10px 12px; color: #173d2e; font: inherit; }
 .product-quantity { display: flex; justify-content: space-between; align-items: center; margin: 24px 0; font-size: 13px; font-weight: 600; }
 .quantity-control { display: flex; align-items: center; gap: 14px; }
 .quantity-control button { width: 34px; height: 34px; border: 0; border-radius: 50%; color: #1c3524; background: #edf0ed; font-size: 20px; cursor: pointer; }

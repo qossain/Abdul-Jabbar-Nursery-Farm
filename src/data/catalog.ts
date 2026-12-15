@@ -21,6 +21,7 @@ export type Plant = {
   matureReference?: { image: string; credit: string; sourceUrl: string; licenseUrl: string; licenseLabel: string };
   photoVariants?: { image: string; detail: string; price?: number }[];
   detail?: string;
+  sizes?: { detail: string; price: number }[];
   example?: boolean;
 };
 
@@ -280,8 +281,53 @@ const additionalIndoor: Plant[] = [
   { name: 'Dracaena Massangeana', slug: 'indoor-nursery-corn-plant', category: 'indoor', price: 1000, image: '/plant-images/indoor-white-corn-plant.webp', originalImage: '/plant-images/indoor-original-corn-plant.webp', matureReference: { image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Dracaena_fragrans_massangeana.jpg/960px-Dracaena_fragrans_massangeana.jpg', credit: 'Jkrup4', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dracaena_fragrans_massangeana.jpg', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/', licenseLabel: 'Public domain' }, hideExampleActivity: true },
 ];
 
+// Nursery photographs supplied in December; prices and precise cultivars need confirmation.
+const decemberIndoor: Plant[] = ([
+  ['Bird of Paradise', 'bird-of-paradise', []],
+  ['Variegated Shell Ginger', 'variegated-foliage', []],
+  ['Dragon Dracaena', 'dragon-dracaena', []],
+  ['China Palm', 'china-palm', []],
+  ['Lady Palm', 'lady-palm', []],
+  ['Fiddle Leaf Fig', 'fiddle-2', ['fiddle-1', 'fiddle-3', 'fiddle-reference-1', 'fiddle-reference-2']],
+  ['Snake Plant', 'snake-tall', []],
+  ['Pink and Green Aglaonema', 'aglaonema-pink-green', []],
+  ['Red Aglaonema', 'aglaonema-red', ['aglaonema-red-group']],
+  ['Speckled Aglaonema', 'aglaonema-speckled', []],
+  ['Variegated Pink Aglaonema', 'aglaonema-pink-new', []],
+  ['Money Plant', 'money-plant', ['money-plant-alt']],
+] as [string, string, string[]][]).map(([name, photo, gallery]) => ({
+  name, slug: `indoor-nursery-${photo}`, category: 'indoor',
+  image: `/plant-images/dec2026-${photo}.webp`,
+  additionalImages: gallery.map((item) => `/plant-images/dec2026-${item}.webp`),
+  hideExampleActivity: true,
+}));
+
+for (const plant of additionalIndoor) {
+  if (plant.slug === 'indoor-nursery-snake-dwarf') { plant.additionalImages = ['/plant-images/dec2026-snake-dwarf-new.webp']; plant.price = 1500; plant.estimatedPrice = false; }
+  if (plant.slug === 'indoor-nursery-corn-plant') { plant.additionalImages = ['/plant-images/dec2026-corn-new.webp']; plant.price = 1300; }
+}
+
+for (const plant of decemberIndoor) {
+  const prices: Record<string, number> = { 'bird-of-paradise': 1200, 'variegated-foliage': 1200, 'dragon-dracaena': 1000, 'lady-palm': 700, 'fiddle-2': 1200, 'snake-tall': 800 };
+  const key = plant.slug.replace('indoor-nursery-', '');
+  if (prices[key]) plant.price = prices[key];
+  const marketEstimates: Record<string, number> = { 'china-palm': 549, 'aglaonema-pink-green': 1800, 'aglaonema-red': 1299, 'aglaonema-speckled': 1099, 'aglaonema-pink-new': 1800 };
+  if (marketEstimates[key]) { plant.price = marketEstimates[key]; plant.estimatedPrice = true; }
+  if (key === 'fiddle-2') {
+    plant.detail = '12 inch pot';
+    plant.matureReference = { image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Fiddle_Leaf_Fig_in_pot.jpg/500px-Fiddle_Leaf_Fig_in_pot.jpg', credit: 'Morrisjm', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Fiddle_Leaf_Fig_in_pot.jpg', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', licenseLabel: 'CC BY SA 3.0' };
+  }
+  if (key === 'money-plant') {
+    plant.price = 1000;
+    plant.sizes = [{ detail: '12 inch pot', price: 1000 }, { detail: '15 inch pot', price: 2000 }, { detail: '18 inch pot', price: 3000 }];
+    plant.matureReference = { image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Variegated_Epipremnum_aureum_%28pothos%29_indoor_potted_plant.jpg/960px-Variegated_Epipremnum_aureum_%28pothos%29_indoor_potted_plant.jpg', credit: 'Gkm563', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Variegated_Epipremnum_aureum_(pothos)_indoor_potted_plant.jpg', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', licenseLabel: 'CC0' };
+  }
+  const sceneCount = ['fiddle-2', 'aglaonema-red', 'money-plant'].includes(key) ? 1 : 2;
+  plant.additionalImages = [...(plant.additionalImages ?? []), ...Array.from({ length: sceneCount }, (_, index) => `/plant-images/dec2026-room-${key}-${index + 1}.webp`)];
+}
+
 export const plants: Plant[] = categories.flatMap((category) => {
-  if (category.slug === 'indoor') return [...nurseryIndoor, ...newlySuppliedIndoor, ...additionalIndoor];
+  if (category.slug === 'indoor') return [...nurseryIndoor, ...newlySuppliedIndoor, ...additionalIndoor, ...decemberIndoor];
   if (category.slug === 'shrubs') return [];
   if (category.slug === 'topiary') return topiaryPlants;
   if (category.slug === 'trees') return [...clientPlants.filter((plant) => plant.category === 'trees'), ...nurseryTrees];
